@@ -47,4 +47,34 @@ func main() {
 		}
 		return
 	}
+	// 4. Load the banner data
+	bannerLines, err := getBanner("standard.txt")
+	if err != nil {
+		fmt.Printf("Error: %v\n", err)
+		return
+	}
+
+	// 5. Split by newline and process each segment
+	inputLines := strings.Split(input, "\n")
+
+	for _, word := range inputLines {
+		// If the word is empty, it represents a newline character
+		if word == "" {
+			fmt.Println()
+			continue
+		}
+
+		// Print the character art row by row (8 rows per char)
+		for i := 1; i <= 8; i++ {
+			for _, char := range word {
+				// Math: Skip (char-32) blocks of 9 lines, then add the current row 'i'
+				calcIndex := int(char-32)*9 + i
+				
+				if calcIndex >= 0 && calcIndex < len(bannerLines) {
+					fmt.Print(bannerLines[calcIndex])
+				}
+			}
+			fmt.Println()
+		}
+	}
 }
