@@ -33,15 +33,15 @@ func main() {
 
 	// 3. Special Case: Check if input consists ONLY of newlines
 	// This handles inputs like "\n" or "\n\n" specifically
-	onlyNewline := true
+	justaNewline := true
 	for _, char := range input {
 		if char != '\n' {
-			onlyNewlines = false
+			justaNewline = false
 			break
 		}
 	}
 
-	if onlyNewline {
+	if justaNewline {
 		for i := 0; i < len(input); i++ {
 			fmt.Println()
 		}
